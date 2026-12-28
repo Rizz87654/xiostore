@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e2e2e2">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Panel — Store XIOMODS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --bg:#e2e2e2;
+    --bg-grid:#d4d4d4;
+    --ink:#0a0a0a;
+    --paper:#ffffff;
+    --grey-1:#c8c8c8;
+    --charcoal:#181818;
+    --muted:#505050;
+    --border-w:2.5px;
+    --shadow:6px 6px 0 #0a0a0a;
+    --shadow-sm:4px 4px 0 #0a0a0a;
+    --display:'Space Grotesk',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:var(--bg);
+    background-image:radial-gradient(var(--bg-grid) 1px,transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:var(--display);
+    line-height:1.5;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+}
+
+::selection{background:var(--ink);color:#fff;}
+
+button,input,select,textarea{font-family:inherit;}
+
+/* TOPBAR */
+.topbar{
+    max-width:1100px;
+    margin:0 auto;
+    padding:22px 20px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.brand-tag{
+    background:var(--ink);
+    color:#fff;
+    font-family:var(--mono);
+    font-size:.76rem;
+    font-weight:700;
+    padding:8px 12px;
+    border-radius:8px;
+    letter-spacing:.06em;
+    box-shadow:var(--shadow-sm);
+}
+
+.top-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.mini-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 12px;
+    background:var(--paper);
+    border:2px solid var(--ink);
+    border-radius:8px;
+    box-shadow:3px 3px 0 var(--ink);
+    font-family:var(--mono);
+    font-size:.68rem;
+    font-weight:700;
+    color:var(--ink);
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .15s,background .15s;
+}
+
+.mini-btn:hover{
+    background:var(--grey-1);
+    transform:translate(-2px,-2px);
+}
+
+.mini-btn.dark{
+    background:var(--ink);
+    color:#fff;
+}
+
+.mini-btn.dark:hover{background:#2a2a2a;}
+
+/* WRAP */
+.wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:22px 20px 50px;
+}
+
+/* LOGIN */
+.login-screen{
+    min-height:calc(100vh - 90px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.login-card{
+    width:min(430px,100%);
+    background:var(--paper);
+    border:var(--border-w) solid var(--ink);
+    border-radius:20px;
+    box-shadow:8px 8px 0 var(--ink);
+    padding:32px 26px;
+}
+
+.login-card h1{
+    font-size:1.75rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:-.03em;
+    line-height:1.05;
+    margin-bottom:8px;
+}
+
+.login-sub{
+    font-family:var(--mono);
+    font-size:.7rem;
+    color:var(--muted);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    margin-bottom:24px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin-bottom:16px;
+}
+
+.field label{
+    font-family:var(--mono);
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+}
+
+.field input{
+    width:100%;
+    background:var(--bg);
+    border:2px solid var(--ink);
+    border-radius:9px;
+    padding:11px 12px;
+    font-size:.9rem;
+    color:var(--ink);
+    outline:none;
+    transition:box-shadow .15s,background .15s;
+}
+
+.field input:focus{
+    background:#fff;
+    box-shadow:3px 3px 0 var(--ink);
+}
+
+.login-error{
+    display:none;
+    margin-bottom:14px;
+    padding:10px 12px;
+    background:var(--ink);
+    color:#fff;
+    border-radius:8px;
+    font-family:var(--mono);
+    font-size:.7rem;
+    font-weight:600;
+}
+
+.login-error.show{display:block;}
+
+.submit-btn{
+    width:100%;
+    padding:14px;
+    background:var(--ink);
+    color:#fff;
+    border:2px solid var(--ink);
+    border-radius:10px;
+    box-shadow:var(--shadow-sm);
+    font-family:var(--mono);
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.04em;
+    cursor:pointer;
+    transition:transform .15s,background .15s;
+}
+
+.submit-btn:hover{
+    background:#252525;
+    transform:translate(-2px,-2px);
+}
+
+.login-hint{
+    margin-top:16px;
+    font-family:var(--mono);
+    font-size:.64rem;
+    color:var(--muted);
+    text-align:center;
+}
+
+/* DASHBOARD */
+.dashboard{display:none;}
+.dashboard.show{display:block;}
+
+.dash-grid{
+    display:grid;
+    grid-template-columns:380px 1fr;
+    gap:22px;
+    align-items:start;
+}
+
+.panel{
+    background:var(--paper);
+    border:var(--border-w) solid var(--ink);
+    border-radius:18px;
+    box-shadow:6px 6px 0 var(--ink);
+    padding:24px 20px;
+}
+
+.panel.dark{
+    background:var(--charcoal);
+    color:#f5f5f5;
+    box-shadow:6px 6px 0 #747474;
+}
+
+.panel-title{
+    font-size:1.15rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:-.01em;
+    margin-bottom:4px;
+}
+
+.panel-sub{
+    font-family:var(--mono);
+    font-size:.66rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+.panel.dark .panel-sub{color:#b5b5b5;}
+
+.status-msg{
+    display:none;
+    margin-bottom:14px;
+    padding:10px 12px;
+    border:2px solid var(--ink);
+    border-radius:8px;
+    font-family:var(--mono);
+    font-size:.68rem;
+    font-weight:700;
+    background:var(--grey-1);
+    color:var(--ink);
+}
+
+.status-msg.show{display:block;}
+.status-msg.dark{
+    background:var(--ink);
+    color:#fff;
+    border-color:#fff;
+}
+
+/* PRODUCT LIST */
+.admin-products{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.admin-item{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    align-items:center;
+    padding:14px;
+    background:var(--bg);
+    border:2px solid var(--ink);
+    border-radius:12px;
+    flex-wrap:wrap;
+}
+
+.ai-main{flex:1;min-width:180px;}
+
+.ai-name{
+    font-weight:700;
+    font-size:.95rem;
+    text-transform:uppercase;
+    line-height:1.25;
+    overflow-wrap:anywhere;
+}
+
+.ai-price{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:.82rem;
+    margin-top:6px;
+}
+
+.del-btn{
+    padding:8px 12px;
+    background:var(--paper);
+    color:var(--ink);
+    border:2px solid var(--ink);
+    border-radius:8px;
+    font-family:var(--mono);
+    font-size:.64rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:background .15s,color .15s;
+}
+
+.del-btn:hover{
+    background:var(--ink);
+    color:#fff;
+}
+
+.empty-list{
+    padding:26px 14px;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:.7rem;
+    color:var(--muted);
+    border:2px dashed var(--ink);
+    border-radius:12px;
+    overflow-wrap:anywhere;
+}
+
+@media(max-width:900px){
+    .dash-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="brand-tag">ADMIN PANEL / STORE XIOMODS</div>
+
+    <div class="top-actions">
+        <a href="store.html" class="mini-btn"><i class="fas fa-store"></i> Lihat Toko</a>
+        <a href="index.html" class="mini-btn"><i class="fas fa-arrow-left"></i> Portfolio</a>
+        <button class="mini-btn dark" id="logoutBtn" style="display:none">
+            <i class="fas fa-right-from-bracket"></i> Logout
+        </button>
+    </div>
+</div>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <h1>Admin Login</h1>
+        <div class="login-sub">Store XIOMODS — Restricted Area</div>
+
+        <div class="login-error" id="loginError">
+            Username atau password salah.
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+            <div class="field">
+                <label for="usn">Username</label>
+                <input id="usn" type="text" placeholder="Masukkan username" required>
+            </div>
+
+            <div class="field">
+                <label for="pw">Password</label>
+                <input id="pw" type="password" placeholder="Masukkan password" required>
+            </div>
+
+            <button type="submit" class="submit-btn">MASUK KE ADMIN PANEL</button>
+        </form>
+
+        <div class="login-hint">
+            Akses khusus admin Store XIOMODS.
+        </div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="wrap dashboard" id="dashboard">
+
+    <div class="dash-grid">
+        <!-- FORM TAMBAH PRODUK — cuma Nama & Harga -->
+        <section class="panel dark">
+            <div class="panel-title">Tambah Produk</div>
+            <div class="panel-sub">Simpan langsung ke Supabase</div>
+
+            <div class="status-msg dark" id="formStatus"></div>
+
+            <form id="productForm" autocomplete="off">
+                <div class="field">
+                    <label for="pName">Nama Produk</label>
+                    <input id="pName" type="text" placeholder="Contoh: WhatsApp Bot Script" required>
+                </div>
+
+                <div class="field">
+                    <label for="pPrice">Harga (Rp)</label>
+                    <input id="pPrice" type="number" min="0" step="1000" placeholder="75000" required>
+                </div>
+
+                <button type="submit" class="submit-btn">TAMBAH KE TOKO</button>
+            </form>
+        </section>
+
+        <!-- LIST PRODUK -->
+        <section class="panel">
+            <div class="panel-title">Daftar Produk</div>
+            <div class="panel-sub" id="listStatus">Memuat data dari Supabase...</div>
+
+            <div class="admin-products" id="adminProducts">
+                <div class="empty-list">Memuat...</div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =========================================================
+   KONFIGURASI SUPABASE — HARUS SAMA DENGAN store.html
+   ========================================================= */
+const SUPABASE_URL = "https://djrmavqyqqxjlhtlgyft.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_SIvFHytVduqTw4FQLWRsww_zWf5IVEN";
+
+/* KREDENSIAL ADMIN */
+const ADMIN_USN = "XIOMODS";
+const ADMIN_PW  = "adminxio#123";
+
+const SESSION_KEY = "xio_admin_session";
+
+let supabaseClient = null;
+const isConfigured =
+    SUPABASE_URL && SUPABASE_ANON_KEY &&
+    !SUPABASE_URL.includes("YOUR-PROJECT-ID") &&
+    !SUPABASE_ANON_KEY.includes("YOUR-SUPABASE-ANON-KEY");
+
+if (isConfigured && window.supabase) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+/* ELEMENTS */
+const loginScreen   = document.getElementById("loginScreen");
+const dashboard     = document.getElementById("dashboard");
+const logoutBtn     = document.getElementById("logoutBtn");
+const loginForm     = document.getElementById("loginForm");
+const loginError    = document.getElementById("loginError");
+const usnInput      = document.getElementById("usn");
+const pwInput       = document.getElementById("pw");
+
+const productForm   = document.getElementById("productForm");
+const formStatus    = document.getElementById("formStatus");
+const listStatus    = document.getElementById("listStatus");
+const adminProducts = document.getElementById("adminProducts");
+
+const pName         = document.getElementById("pName");
+const pPrice        = document.getElementById("pPrice");
+
+function rupiah(n){
+    return "Rp " + Number(n || 0).toLocaleString("id-ID");
+}
+
+function escapeHTML(str){
+    return String(str ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+/* AUTH GATE */
+function showDashboard(){
+    loginScreen.style.display = "none";
+    dashboard.classList.add("show");
+    logoutBtn.style.display = "inline-flex";
+    loadProducts();
+}
+
+function showLogin(){
+    dashboard.classList.remove("show");
+    loginScreen.style.display = "flex";
+    logoutBtn.style.display = "none";
+    pwInput.value = "";
+}
+
+if (sessionStorage.getItem(SESSION_KEY) === "1") {
+    showDashboard();
+} else {
+    showLogin();
+}
+
+loginForm.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const usn = usnInput.value.trim();
+    const pw  = pwInput.value;
+
+    if (usn === ADMIN_USN && pw === ADMIN_PW) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        loginError.classList.remove("show");
+        showDashboard();
+    } else {
+        loginError.classList.add("show");
+        pwInput.value = "";
+        pwInput.focus();
+    }
+});
+
+logoutBtn.addEventListener("click", () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    showLogin();
+});
+
+/* LOAD PRODUK */
+async function loadProducts(){
+    if (!isConfigured || !supabaseClient) {
+        listStatus.textContent = "Supabase belum dikonfigurasi";
+        adminProducts.innerHTML = `
+            <div class="empty-list">
+                Isi SUPABASE_URL dan SUPABASE_ANON_KEY di admin.html.
+            </div>
+        `;
+        return;
+    }
+
+    listStatus.textContent = "Memuat data dari Supabase...";
+
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        listStatus.textContent = "Gagal memuat produk";
+        adminProducts.innerHTML = `
+            <div class="empty-list">
+                Gagal mengambil data. Cek tabel products & policy RLS.
+            </div>
+        `;
+        return;
+    }
+
+    listStatus.textContent = (data?.length || 0) + " produk tersimpan";
+
+    if (!data || !data.length) {
+        adminProducts.innerHTML = `<div class="empty-list">Belum ada produk.</div>`;
+        return;
+    }
+
+    adminProducts.innerHTML = data.map(p => `
+        <div class="admin-item" data-id="${escapeHTML(p.id)}">
+            <div class="ai-main">
+                <div class="ai-name">${escapeHTML(p.name)}</div>
+                <div class="ai-price">${rupiah(p.price)}</div>
+            </div>
+
+            <button class="del-btn" data-delete="${escapeHTML(p.id)}">
+                Hapus
+            </button>
+        </div>
+    `).join("");
+}
+
+/* TAMBAH PRODUK — cuma name & price */
+productForm.addEventListener("submit", async e => {
+    e.preventDefault();
+
+    if (!isConfigured || !supabaseClient) {
+        formStatus.textContent = "Supabase belum dikonfigurasi.";
+        formStatus.classList.add("show");
+        return;
+    }
+
+    const payload = {
+        name: pName.value.trim(),
+        price: Number(pPrice.value)
+    };
+
+    if (!payload.name || !payload.price) {
+        formStatus.textContent = "Nama dan harga wajib diisi.";
+        formStatus.classList.add("show");
+        return;
+    }
+
+    formStatus.textContent = "Menyimpan...";
+    formStatus.classList.add("show");
+
+    const { error } = await supabaseClient
+        .from("products")
+        .insert([payload]);
+
+    if (error) {
+        console.error(error);
+        formStatus.textContent = "Gagal simpan: " + error.message;
+        formStatus.classList.add("show");
+        return;
+    }
+
+    formStatus.textContent = "Produk berhasil ditambahkan.";
+    formStatus.classList.add("show");
+
+    productForm.reset();
+    loadProducts();
+});
+
+/* HAPUS PRODUK */
+adminProducts.addEventListener("click", async e => {
+    const btn = e.target.closest("[data-delete]");
+    if (!btn) return;
+
+    if (!isConfigured || !supabaseClient) return;
+
+    const id = btn.dataset.delete;
+    const ok = confirm("Hapus produk ini dari toko?");
+    if (!ok) return;
+
+    btn.disabled = true;
+    btn.textContent = "...";
+
+    const { error } = await supabaseClient
+        .from("products")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error(error);
+        alert("Gagal hapus: " + error.message);
+        loadProducts();
+        return;
+    }
+
+    loadProducts();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e2e2e2">
+<meta name="description" content="XioModsSync - Personal Portfolio, Web Developer and Digital Creator.">
+<title>XioModsSync — Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --bg:#e2e2e2;
+    --bg-grid:#d4d4d4;
+    --ink:#0a0a0a;
+    --paper:#ffffff;
+    --grey-1:#c8c8c8;
+    --grey-2:#9e9e9e;
+    --charcoal:#181818;
+    --charcoal-2:#262626;
+    --muted:#505050;
+    --muted-2:#6f6f6f;
+    --border-w:2.5px;
+    --shadow:6px 6px 0 #0a0a0a;
+    --shadow-sm:4px 4px 0 #0a0a0a;
+    --display:'Space Grotesk',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:92px;
+}
+
+body{
+    background:var(--bg);
+    background-image:radial-gradient(var(--bg-grid) 1px,transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:var(--display);
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    cursor:none;
+    max-width:100%;
+}
+
+::selection{background:var(--ink);color:#fff;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:none;border:none;background:none;color:inherit;}
+
+/* PROGRESS */
+.progress{
+    position:fixed;top:0;left:0;height:4px;width:0;
+    background:var(--ink);z-index:1000;
+}
+
+/* CURSOR */
+.cursor{
+    position:fixed;top:0;left:0;width:24px;height:24px;
+    border:2px solid var(--ink);border-radius:50%;
+    pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:width .2s,height .2s,background .2s;
+    mix-blend-mode:difference;
+}
+.cursor-dot{
+    position:fixed;top:0;left:0;width:6px;height:6px;
+    background:var(--ink);border-radius:50%;
+    pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);
+}
+.cursor.grow{width:42px;height:42px;background:rgba(0,0,0,.12);}
+
+@media (hover:none){
+    body{cursor:auto;}
+    .cursor,.cursor-dot{display:none;}
+    button{cursor:pointer;}
+}
+
+/* NAV */
+.nav{
+    position:fixed;top:14px;left:50%;transform:translateX(-50%);
+    width:min(1120px,calc(100% - 24px));
+    background:var(--paper);
+    border:var(--border-w) solid var(--ink);
+    border-radius:14px;
+    box-shadow:var(--shadow-sm);
+    z-index:500;padding:10px 14px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+
+.logo{
+    font-family:var(--mono);font-size:.8rem;font-weight:700;
+    letter-spacing:.04em;white-space:nowrap;
+    padding:5px 9px;background:var(--ink);color:#fff;border-radius:6px;
+}
+.logo span{color:var(--grey-1);}
+
+.nav-links{position:relative;display:flex;gap:3px;align-items:center;}
+.nav-links a{
+    position:relative;z-index:2;
+    font-family:var(--mono);font-size:.7rem;font-weight:600;
+    color:var(--muted);padding:7px 10px;border-radius:8px;
+    transition:color .2s;white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);}
+
+.nav-indicator{
+    position:absolute;top:0;left:0;height:100%;width:0;
+    background:var(--grey-1);border:1.5px solid var(--ink);border-radius:8px;
+    z-index:1;opacity:0;pointer-events:none;
+    transition:transform .28s cubic-bezier(.4,0,.2,1),width .28s,opacity .2s;
+}
+
+/* WRAP */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+
+/* HERO */
+.hero{padding:136px 0 52px;}
+.hero-card{
+    background:var(--paper);
+    border:var(--border-w) solid var(--ink);
+    border-radius:22px;
+    box-shadow:7px 7px 0 var(--ink);
+    padding:36px 30px;
+    display:grid;grid-template-columns:1fr 230px;gap:32px;align-items:center;
+}
+
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+
+.pill-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 13px;background:var(--paper);
+    border:2px solid var(--ink);border-radius:10px;
+    font-family:var(--mono);font-size:.68rem;font-weight:700;
+}
+.pill-badge.dark{background:var(--ink);color:#fff;}
+.pill-badge.grey{background:var(--grey-1);}
+
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 1.8s infinite;}
+.pill-badge.dark .pulse{background:#fff;}
+
+.hero-title{
+    font-size:clamp(2.5rem,7.4vw,5rem);
+    font-weight:700;line-height:.95;letter-spacing:-.045em;
+    text-transform:uppercase;margin-bottom:20px;
+    overflow-wrap:anywhere;
+}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.06em;}
+.hero-title .line span{
+    display:block;transform:translateY(115%);
+    animation:rise .9s cubic-bezier(.22,1,.36,1) forwards;
+}
+.hero-title .line:nth-child(1) span{animation-delay:.08s;}
+.hero-title .line:nth-child(2) span{animation-delay:.18s;}
+.hero-title .line:nth-child(3) span{
+    animation-delay:.28s;
+    -webkit-text-stroke:1.8px var(--ink);
+    color:transparent;
+}
+
+.hero-sub{
+    color:var(--muted);font-size:.96rem;line-height:1.72;
+    max-width:560px;margin-bottom:24px;
+}
+.hero-sub strong{
+    color:var(--ink);font-weight:700;
+    background:var(--grey-1);padding:1px 5px;border-radius:4px;
+}
+
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;}
+
+.btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:12px 20px;background:var(--ink);color:#fff;
+    border:2px solid var(--ink);border-radius:10px;
+    box-shadow:var(--shadow-sm);
+    font-family:var(--mono);font-size:.75rem;font-weight:700;
+    transition:transform .16s,box-shadow .16s,background .16s;
+    white-space:nowrap;
+}
+.btn:hover{
+    background:var(--charcoal-2);
+    transform:translate(-2px,-2px);
+    box-shadow:5px 5px 0 var(--ink);
+}
+.btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
+.btn-outline{background:var(--paper);color:var(--ink);}
+.btn-outline:hover{background:var(--grey-1);}
+
+/* HERO AVATAR */
+.hero-avatar-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.avatar-frame{
+    width:200px;
+    height:200px;
+    padding:8px;
+    background:var(--grey-1);
+    border:var(--border-w) solid var(--ink);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+.avatar-frame img{
+    width:100%;height:100%;object-fit:cover;
+    border:2px solid var(--ink);border-radius:12px;
+    filter:grayscale(100%) contrast(1.08);display:block;
+}
+
+/* MARQUEE */
+.marquee{margin:0 0 24px;}
+.marquee-box{
+    background:var(--ink);color:#fff;
+    border:var(--border-w) solid var(--ink);
+    border-radius:14px;padding:13px 0;overflow:hidden;
+    box-shadow:var(--shadow);
+}
+.marquee-track{
+    display:flex;gap:30px;white-space:nowrap;width:max-content;
+    animation:scrollX 28s linear infinite;
+    font-family:var(--mono);font-size:.82rem;font-weight:700;letter-spacing:.06em;
+}
+.marquee-track span{display:inline-flex;align-items:center;gap:30px;}
+.marquee-track span::after{content:'/';color:var(--grey-2);}
+
+/* SECTION */
+section{padding:52px 0;}
+
+.section-tag{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--ink);color:#fff;
+    font-family:var(--mono);font-size:.7rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;
+    padding:8px 14px;border-radius:8px;
+    margin-bottom:22px;box-shadow:var(--shadow-sm);
+}
+
+/* NEO CARDS */
+.neo-card{
+    border:var(--border-w) solid var(--ink);
+    border-radius:18px;box-shadow:6px 6px 0 var(--ink);
+    padding:26px 24px;background:var(--paper);color:var(--ink);
+    transition:transform .2s,box-shadow .2s;
+    min-width:0;
+    overflow:hidden;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+}
+.neo-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink);}
+
+.neo-card.tone-grey{background:var(--grey-1);}
+.neo-card.tone-dark{
+    background:var(--charcoal);color:#f5f5f5;
+    box-shadow:6px 6px 0 #7c7c7c;
+}
+.neo-card.tone-dark:hover{box-shadow:8px 8px 0 #7c7c7c;}
+
+.neo-title{
+    font-size:clamp(1.3rem,3.5vw,1.8rem);
+    font-weight:700;line-height:1.12;letter-spacing:-.025em;
+    text-transform:uppercase;margin-bottom:12px;
+    overflow-wrap:anywhere;
+}
+
+.neo-badge{
+    display:inline-block;padding:6px 12px;
+    background:var(--paper);border:2px solid var(--ink);
+    border-radius:9px;font-size:.82rem;font-weight:600;
+    color:var(--ink);margin-bottom:10px;
+    max-width:100%;
+    overflow-wrap:anywhere;
+}
+.neo-card.tone-dark .neo-badge{
+    background:transparent;border-color:#f5f5f5;color:#f5f5f5;
+}
+
+.neo-desc{
+    font-size:.94rem;line-height:1.65;margin-bottom:16px;max-width:680px;
+    overflow-wrap:anywhere;
+}
+.neo-card.tone-dark .neo-desc{color:#d0d0d0;}
+
+.neo-tags{
+    display:inline-block;background:var(--ink);color:#fff;
+    padding:7px 12px;border-radius:8px;
+    font-family:var(--mono);font-size:.68rem;font-weight:700;
+    letter-spacing:.05em;text-transform:uppercase;line-height:1.4;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+}
+.neo-card.tone-dark .neo-tags{background:#fff;color:var(--ink);}
+
+/* ABOUT */
+.about-layout{
+    display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;
+}
+.about-left{display:flex;flex-direction:column;gap:18px;min-width:0;}
+.about-badges{display:flex;flex-wrap:wrap;gap:9px;}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.stat-box{
+    background:var(--paper);border:2px solid var(--ink);
+    border-radius:12px;padding:14px 12px;box-shadow:var(--shadow-sm);
+    min-width:0;
+}
+.stat-num{
+    font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;
+    line-height:1;font-variant-numeric:tabular-nums;
+}
+.stat-num::after{content:'+';}
+.stat-label{
+    font-family:var(--mono);font-size:.62rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-top:6px;
+}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.skills-grid > *{min-width:0;}
+
+.skill-top{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:12px;margin-bottom:12px;flex-wrap:wrap;
+}
+.skill-icon{
+    min-width:48px;height:48px;padding:0 10px;flex-shrink:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--ink);color:#fff;border-radius:11px;
+    font-family:var(--mono);font-size:.95rem;font-weight:700;
+}
+.neo-card.tone-dark .skill-icon{background:#fff;color:var(--ink);}
+.skill-idx{font-family:var(--mono);font-size:.7rem;font-weight:700;opacity:.7;}
+.skill-name{
+    font-size:1.22rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:-.015em;margin-bottom:8px;
+    overflow-wrap:anywhere;
+}
+.skill-desc{font-size:.88rem;line-height:1.6;margin-bottom:15px;opacity:.86;overflow-wrap:anywhere;}
+
+.skill-meter-head{
+    display:flex;justify-content:space-between;gap:8px;
+    font-family:var(--mono);font-size:.66rem;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px;
+}
+.skill-track{
+    height:12px;background:rgba(0,0,0,.12);
+    border:2px solid var(--ink);border-radius:999px;overflow:hidden;
+}
+.neo-card.tone-dark .skill-track{
+    background:rgba(255,255,255,.14);border-color:#fff;
+}
+.skill-fill{
+    height:100%;width:0;background:var(--ink);
+    transition:width 1.4s cubic-bezier(.22,1,.36,1);
+}
+.neo-card.tone-dark .skill-fill{background:#fff;}
+
+.skill-foot{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin-top:13px;font-family:var(--mono);font-size:.64rem;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;
+}
+
+/* PROJECTS */
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:22px;
+    align-items:stretch;
+}
+.projects-grid > *{
+    min-width:0;
+    max-width:100%;
+}
+
+.project-card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+}
+
+.project-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+    min-width:0;
+}
+
+.project-glyph{
+    width:50px;height:50px;flex-shrink:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:2px solid var(--ink);border-radius:12px;
+    background:var(--paper);font-size:1.1rem;color:var(--ink);
+}
+.neo-card.tone-dark .project-glyph{
+    background:transparent;border-color:#fff;color:#fff;
+}
+
+.project-title{
+    font-size:clamp(1.05rem,2.4vw,1.25rem);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:-.015em;
+    margin-bottom:9px;
+    line-height:1.18;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+}
+
+.project-desc{
+    font-size:.88rem;
+    line-height:1.62;
+    margin-bottom:16px;
+    flex:1;
+    opacity:.88;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+}
+
+.project-link{
+    display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+    padding:9px 13px;background:var(--ink);color:#fff;
+    border:2px solid var(--ink);border-radius:9px;
+    font-family:var(--mono);font-size:.7rem;font-weight:700;
+    transition:transform .16s,background .16s;
+    white-space:nowrap;
+    max-width:100%;
+}
+.project-link:hover{transform:translate(-2px,-2px);background:var(--charcoal-2);}
+.neo-card.tone-dark .project-link{
+    background:#fff;color:var(--ink);border-color:#fff;
+}
+
+/* CONTACT */
+.contact-card{
+    background:var(--charcoal);color:#f5f5f5;
+    border:var(--border-w) solid var(--ink);
+    border-radius:22px;box-shadow:7px 7px 0 #737373;
+    padding:44px 26px;text-align:center;
+    overflow-wrap:anywhere;
+}
+.contact-card .section-tag{
+    background:#fff;color:var(--ink);box-shadow:3px 3px 0 #737373;
+}
+.contact-title{
+    font-size:clamp(2rem,6vw,3.4rem);font-weight:700;
+    line-height:1.05;letter-spacing:-.04em;text-transform:uppercase;
+    margin-bottom:26px;
+    overflow-wrap:anywhere;
+}
+.contact-title em{
+    font-style:normal;-webkit-text-stroke:1.6px #fff;color:transparent;
+}
+.contact-mail{
+    display:inline-block;padding:14px 20px;
+    background:#fff;color:var(--ink);border:2px solid #fff;
+    border-radius:11px;box-shadow:4px 4px 0 #737373;
+    font-family:var(--mono);font-size:clamp(.7rem,1.8vw,.88rem);
+    font-weight:700;word-break:break-all;
+    transition:transform .16s,background .16s;
+    max-width:100%;
+}
+.contact-mail:hover{background:var(--grey-1);transform:translate(-2px,-2px);}
+
+.socials{
+    display:flex;justify-content:center;flex-wrap:wrap;
+    gap:10px;margin-top:26px;
+}
+.social-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 15px;background:transparent;color:#f5f5f5;
+    border:2px solid #f5f5f5;border-radius:9px;
+    font-family:var(--mono);font-size:.7rem;font-weight:700;
+    transition:background .16s,color .16s,transform .16s;
+}
+.social-btn:hover{
+    background:#f5f5f5;color:var(--ink);transform:translate(-2px,-2px);
+}
+
+/* FOOTER */
+footer{padding:20px 0 44px;}
+.footer-box{
+    border-top:2.5px solid var(--ink);padding-top:20px;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:.66rem;font-weight:600;
+    letter-spacing:.05em;color:var(--muted);
+}
+
+/* REVEAL */
+.reveal{
+    opacity:0;transform:translateY(22px);
+    transition:opacity .75s cubic-bezier(.22,1,.36,1),
+               transform .75s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+@keyframes rise{to{transform:translateY(0);}}
+@keyframes scrollX{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes pulse{
+    0%,100%{transform:scale(1);opacity:1;}
+    50%{transform:scale(1.4);opacity:.5;}
+}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+    .hero-card{grid-template-columns:1fr;padding:28px 22px;}
+    .hero-avatar-wrap{order:-1;justify-content:flex-start;}
+    .avatar-frame{width:150px;height:150px;}
+    .about-layout,.skills-grid{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+}
+
+@media(max-width:620px){
+    .nav{padding:8px 10px;gap:8px;}
+    .logo{font-size:.64rem;padding:4px 6px;}
+    .nav-links a{font-size:.58rem;padding:6px 6px;}
+    .hero{padding:116px 0 40px;}
+    .hero-title{font-size:clamp(2.2rem,12vw,3.4rem);}
+    .neo-card{padding:20px 16px;box-shadow:4px 4px 0 var(--ink);}
+    .neo-card.tone-dark{box-shadow:4px 4px 0 #7c7c7c;}
+    .contact-card{padding:34px 16px;box-shadow:5px 5px 0 #737373;}
+    .contact-mail{padding:12px 13px;font-size:.66rem;}
+    .marquee-track{font-size:.72rem;gap:20px;}
+    .project-top{align-items:flex-start;}
+    .project-glyph{width:44px;height:44px;font-size:1rem;}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- NAV — Store & Contact dihapus -->
+<header class="nav" id="nav">
+    <a href="#home" class="logo">XIO<span>MODSSYNC.</span></a>
+
+    <nav class="nav-links">
+        <span class="nav-indicator"></span>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="wrap">
+            <div class="hero-card">
+                <div>
+                    <div class="hero-badges">
+                        <span class="pill-badge dark">
+                            <span class="pulse"></span>
+                            Available for new projects
+                        </span>
+                        <span class="pill-badge grey">
+                            Developer @ X-DELTA
+                        </span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span class="line"><span>Saipul</span></span>
+                        <span class="line"><span>Anwar</span></span>
+                        <span class="line"><span>Azzuhri.</span></span>
+                    </h1>
+
+                    <p class="hero-sub">
+                        Saya adalah seorang <strong>Web Developer & Digital Creator</strong>
+                        yang memiliki passion dalam dunia teknologi, coding, dan
+                        pengembangan aplikasi digital. Selalu belajar dan berusaha
+                        menciptakan sesuatu yang inovatif.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="store.html" class="btn" data-magnetic>
+                            Store XIOMODS <span>→</span>
+                        </a>
+                        <a href="#projects" class="btn btn-outline" data-magnetic>
+                            My Projects <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-avatar-wrap">
+                    <div class="avatar-frame">
+                        <img src="https://h.top4top.io/p_3647f5tsy1.jpg"
+                             alt="XioModsSync Profile">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="wrap">
+            <div class="marquee-box">
+                <div class="marquee-track">
+                    <span>STORE XIOMODS</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JAVASCRIPT</span>
+                    <span>NODE.JS</span>
+                    <span>WEB DEVELOPMENT</span>
+                    <span>DIGITAL CREATOR</span>
+                    <span>RESPONSIVE UI</span>
+                    <span>STORE XIOMODS</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JAVASCRIPT</span>
+                    <span>NODE.JS</span>
+                    <span>WEB DEVELOPMENT</span>
+                    <span>DIGITAL CREATOR</span>
+                    <span>RESPONSIVE UI</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="wrap">
+            <div class="section-tag reveal">01 — Tentang Saya</div>
+
+            <div class="about-layout">
+                <div class="about-left">
+                    <div class="neo-card tone-dark reveal">
+                        <h2 class="neo-title">
+                            Membangun sesuatu yang kreatif, inovatif, dan bermanfaat melalui kode.
+                        </h2>
+
+                        <span class="neo-badge">Web Developer & Digital Creator</span>
+
+                        <div class="about-badges" style="margin-top:14px">
+                            <span class="neo-tags">HTML / CSS / JS / NODE.JS</span>
+                            <a href="https://tiktok.com/@xiomodssync"
+                               target="_blank"
+                               rel="noopener"
+                               class="neo-tags">
+                                TIKTOK @XIOMODSSYNC
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="stats reveal" style="transition-delay:.08s">
+                        <div class="stat-box">
+                            <div class="stat-num" data-count="4">00</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" data-count="17">00</div>
+                            <div class="stat-label">Age</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" data-count="6">00</div>
+                            <div class="stat-label">Skills</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="neo-card tone-grey reveal" style="transition-delay:.1s">
+                    <h3 class="neo-title">Profil Singkat</h3>
+                    <span class="neo-badge">XioModsSync</span>
+
+                    <p class="neo-desc">
+                        Saya memiliki ketertarikan dalam dunia teknologi,
+                        terutama pengembangan website, aplikasi, dan sistem digital.
+                        Saya senang mempelajari hal baru dan mengembangkan ide
+                        menjadi sebuah project.
+                    </p>
+
+                    <p class="neo-desc" style="margin-bottom:18px">
+                        Dengan menggabungkan kreativitas dan teknologi,
+                        saya berusaha menciptakan pengalaman digital yang
+                        modern, responsif, dan user-friendly.
+                    </p>
+
+                    <span class="neo-tags">WEB DEVELOPMENT / AUTOMATION / UI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="wrap">
+            <div class="section-tag reveal">02 — Keahlian</div>
+
+            <div class="skills-grid">
+                <article class="neo-card reveal">
+                    <div class="skill-top">
+                        <div class="skill-icon">&lt;/&gt;</div>
+                        <span class="skill-idx">01</span>
+                    </div>
+                    <h3 class="skill-name">HTML</h3>
+                    <p class="skill-desc">
+                        Struktur dan semantik website yang rapi,
+                        terorganisir, dan mudah dikembangkan.
+                    </p>
+                    <div class="skill-meter">
+                        <div class="skill-meter-head">
+                            <span>Proficiency</span>
+                            <span class="skill-pct" data-count-to="95">0%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-fill="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-foot">
+                        <span>Markup Language</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <article class="neo-card tone-grey reveal" style="transition-delay:.05s">
+                    <div class="skill-top">
+                        <div class="skill-icon">JS</div>
+                        <span class="skill-idx">02</span>
+                    </div>
+                    <h3 class="skill-name">JavaScript</h3>
+                    <p class="skill-desc">
+                        Interaktivitas, animasi, dan logika untuk
+                        menciptakan pengalaman website yang dinamis.
+                    </p>
+                    <div class="skill-meter">
+                        <div class="skill-meter-head">
+                            <span>Proficiency</span>
+                            <span class="skill-pct" data-count-to="85">0%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-fill="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-foot">
+                        <span>Programming</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <article class="neo-card tone-grey reveal">
+                    <div class="skill-top">
+                        <div class="skill-icon">CSS</div>
+                        <span class="skill-idx">03</span>
+                    </div>
+                    <h3 class="skill-name">CSS</h3>
+                    <p class="skill-desc">
+                        Desain modern, responsive layout, animasi,
+                        dan tampilan visual website.
+                    </p>
+                    <div class="skill-meter">
+                        <div class="skill-meter-head">
+                            <span>Proficiency</span>
+                            <span class="skill-pct" data-count-to="75">0%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-fill="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-foot">
+                        <span>Web Styling</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <article class="neo-card tone-dark reveal" style="transition-delay:.05s">
+                    <div class="skill-top">
+                        <div class="skill-icon">N</div>
+                        <span class="skill-idx">04</span>
+                    </div>
+                    <h3 class="skill-name">Node.js</h3>
+                    <p class="skill-desc">
+                        Pengembangan backend dan pengelolaan
+                        sistem menggunakan JavaScript.
+                    </p>
+                    <div class="skill-meter">
+                        <div class="skill-meter-head">
+                            <span>Proficiency</span>
+                            <span class="skill-pct" data-count-to="70">0%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-fill="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-foot">
+                        <span>Backend</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <article class="neo-card reveal">
+                    <div class="skill-top">
+                        <div class="skill-icon"><i class="fab fa-github"></i></div>
+                        <span class="skill-idx">05</span>
+                    </div>
+                    <h3 class="skill-name">GitHub</h3>
+                    <p class="skill-desc">
+                        Pengelolaan source code dan dokumentasi
+                        project menggunakan version control.
+                    </p>
+                    <div class="skill-meter">
+                        <div class="skill-meter-head">
+                            <span>Proficiency</span>
+                            <span class="skill-pct" data-count-to="75">0%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-fill="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-foot">
+                        <span>Version Control</span>
+                        <span>→</span>
+                    </div>
+                </article>
+
+                <article class="neo-card tone-grey reveal" style="transition-delay:.05s">
+                    <div class="skill-top">
+                        <div class="skill-icon"><i class="fas fa-mobile-screen"></i></div>
+                        <span class="skill-idx">06</span>
+                    </div>
+                    <h3 class="skill-name">Responsive UI</h3>
+                    <p class="skill-desc">
+                        Membuat tampilan website yang nyaman
+                        digunakan di desktop maupun perangkat mobile.
+                    </p>
+                    <div class="skill-meter">
+                        <div class="skill-meter-head">
+                            <span>Proficiency</span>
+                            <span class="skill-pct" data-count-to="80">0%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-fill="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-foot">
+                        <span>UI Development</span>
+                        <span>→</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="wrap">
+            <div class="section-tag reveal">03 — Project Saya</div>
+
+            <div class="projects-grid">
+                <article class="neo-card project-card reveal">
+                    <div class="project-top">
+                        <div class="project-glyph"><i class="fas fa-robot"></i></div>
+                        <span class="neo-tags">01 / BOT</span>
+                    </div>
+                    <h3 class="project-title">WhatsApp Bot</h3>
+                    <p class="project-desc">
+                        Pengembangan bot WhatsApp dengan berbagai
+                        fitur otomatisasi dan sistem interaktif.
+                    </p>
+                    <a href="https://github.com/xio-byte"
+                       target="_blank"
+                       rel="noopener"
+                       class="project-link">
+                        View Project <span>→</span>
+                    </a>
+                </article>
+
+                <article class="neo-card tone-grey project-card reveal" style="transition-delay:.05s">
+                    <div class="project-top">
+                        <div class="project-glyph"><i class="fas fa-laptop-code"></i></div>
+                        <span class="neo-tags">02 / WEB</span>
+                    </div>
+                    <h3 class="project-title">Web Dashboard</h3>
+                    <p class="project-desc">
+                        Dashboard modern dengan desain responsif,
+                        animasi, dan berbagai fitur interaktif.
+                    </p>
+                    <a href="https://dashboard-2-nine-murex.vercel.app/"
+                       target="_blank"
+                       rel="noopener"
+                       class="project-link">
+                        View Project <span>→</span>
+                    </a>
+                </article>
+
+                <article class="neo-card tone-dark project-card reveal" style="transition-delay:.08s">
+                    <div class="project-top">
+                        <div class="project-glyph"><i class="fas fa-code"></i></div>
+                        <span class="neo-tags">03 / PROJECT</span>
+                    </div>
+                    <h3 class="project-title">IQC Project</h3>
+                    <p class="project-desc">
+                        Project digital dengan berbagai fitur
+                        dan antarmuka yang dikembangkan secara mandiri.
+                    </p>
+                    <a href="https://iqc-fawn-alpha.vercel.app/"
+                       target="_blank"
+                       rel="noopener"
+                       class="project-link">
+                        View Project <span>→</span>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT — tetap ada, cuma link navbar dihapus -->
+    <section id="contact">
+        <div class="wrap">
+            <div class="contact-card reveal">
+                <div class="section-tag">04 — Kontak</div>
+
+                <h2 class="contact-title">
+                    Punya project?<br>
+                    <em>Mari ngobrol.</em>
+                </h2>
+
+                <a href="mailto:saipulanwwarazzuhri2@gmail.com"
+                   class="contact-mail"
+                   data-magnetic>
+                    saipulanwwarazzuhri2@gmail.com
+                </a>
+
+                <div class="socials">
+                    <a href="https://youtube.com/@xio_n1ka"
+                       target="_blank"
+                       rel="noopener"
+                       class="social-btn"
+                       data-magnetic>
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+
+                    <a href="https://tiktok.com/@xiomodssync"
+                       target="_blank"
+                       rel="noopener"
+                       class="social-btn"
+                       data-magnetic>
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+
+                    <a href="https://github.com/xio-byte"
+                       target="_blank"
+                       rel="noopener"
+                       class="social-btn"
+                       data-magnetic>
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-box">
+            <span>© 2026 XioModsSync — Personal Portfolio.</span>
+            <span>Designed & Developed with HTML, CSS & JS.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* CUSTOM CURSOR */
+const cursor = document.getElementById("cursor");
+const dot = document.getElementById("cursorDot");
+
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+if (window.matchMedia("(hover: hover)").matches) {
+    window.addEventListener("mousemove", e => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    });
+
+    function cursorLoop() {
+        cx += (mx - cx) * 0.16;
+        cy += (my - cy) * 0.16;
+        cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+        requestAnimationFrame(cursorLoop);
+    }
+    cursorLoop();
+
+    document.querySelectorAll("a, button, .neo-card").forEach(el => {
+        el.addEventListener("mouseenter", () => cursor.classList.add("grow"));
+        el.addEventListener("mouseleave", () => cursor.classList.remove("grow"));
+    });
+}
+
+/* SCROLL PROGRESS */
+const progress = document.getElementById("progress");
+
+function updateProgress() {
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = height > 0 ? (window.scrollY / height) * 100 : 0;
+    progress.style.width = percent + "%";
+}
+
+window.addEventListener("scroll", updateProgress);
+updateProgress();
+
+/* REVEAL + COUNTERS + BARS */
+const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+
+        entry.target.querySelectorAll("[data-count]").forEach(animateCount);
+
+        entry.target.querySelectorAll("[data-fill]").forEach(el => {
+            el.style.width = el.dataset.fill + "%";
+        });
+
+        entry.target.querySelectorAll("[data-count-to]").forEach(el => {
+            animatePercent(el, Number(el.dataset.countTo));
+        });
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+function animateCount(el) {
+    const target = Number(el.dataset.count);
+    const duration = 1300;
+    const start = performance.now();
+
+    function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toString().padStart(2, "0");
+        if (p < 1) requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+}
+
+function animatePercent(el, target) {
+    const duration = 1300;
+    const start = performance.now();
+
+    function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + "%";
+        if (p < 1) requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+}
+
+/* MAGNETIC */
+if (window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll("[data-magnetic]").forEach(el => {
+        el.addEventListener("mousemove", e => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            el.style.transform = `translate(${x * 0.1}px, ${y * 0.12}px)`;
+        });
+
+        el.addEventListener("mouseleave", () => {
+            el.style.transform = "translate(0, 0)";
+        });
+    });
+}
+
+/* NAV INDICATOR + ACTIVE SECTION */
+const navLinksWrap = document.querySelector(".nav-links");
+const navLinks = document.querySelectorAll(".nav-links a");
+const navIndicator = document.querySelector(".nav-indicator");
+
+let activeNavLink = navLinks[0];
+
+function moveIndicator(el) {
+    if (!el || !navIndicator || !navLinksWrap) {
+        if (navIndicator) navIndicator.style.opacity = "0";
+        return;
+    }
+
+    const linkRect = el.getBoundingClientRect();
+    const wrapRect = navLinksWrap.getBoundingClientRect();
+
+    navIndicator.style.width = linkRect.width + "px";
+    navIndicator.style.transform = `translateX(${linkRect.left - wrapRect.left}px)`;
+    navIndicator.style.opacity = "1";
+}
+
+moveIndicator(activeNavLink);
+
+navLinks.forEach(link => {
+    link.addEventListener("mouseenter", () => moveIndicator(link));
+});
+
+navLinksWrap.addEventListener("mouseleave", () => {
+    moveIndicator(activeNavLink);
+});
+
+const sections = document.querySelectorAll("section[id]");
+
+const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const id = entry.target.id;
+
+        navLinks.forEach(link => {
+            const isActive = link.getAttribute("href") === "#" + id;
+            link.classList.toggle("active", isActive);
+            if (isActive) activeNavLink = link;
+        });
+
+        if (!navLinksWrap.matches(":hover")) {
+            moveIndicator(activeNavLink);
+        }
+    });
+}, {
+    threshold: 0.18,
+    rootMargin: "-18% 0px -55% 0px"
+});
+
+sections.forEach(sec => navObserver.observe(sec));
+
+window.addEventListener("resize", () => {
+    if (!navLinksWrap.matches(":hover")) moveIndicator(activeNavLink);
+});
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function (e) {
+        const target = document.querySelector(this.getAttribute("href"));
+        if (!target) return;
+
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+});
+</script>
+
+</body>
+</html>
