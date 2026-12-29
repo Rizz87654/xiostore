@@ -367,8 +367,8 @@ footer{padding:0 0 44px;}
 const SUPABASE_URL = "https://djrmavqyqqxjlhtlgyft.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_SIvFHytVduqTw4FQLWRsww_zWf5IVEN";
 
-/* Nomor / username WhatsApp tujuan pembayaran */
-const WA_TARGET = "ryu_4";
+/* Nomor WhatsApp tujuan pembayaran — format internasional tanpa + */
+const WA_TARGET = "6283185804954";
 
 let supabaseClient = null;
 const isConfigured =
@@ -449,11 +449,9 @@ async function loadStore() {
             (p.tag || p.name || "XX").toString().slice(0, 3).toUpperCase()
         );
 
+        /* ✅ PESAN WA BARU */
         const waMsg = encodeURIComponent(
-            `Halo Store XIOMODS, saya mau order:\n\n` +
-            `Produk: ${p.name}\n` +
-            `Harga: ${rupiah(p.price)}\n\n` +
-            `Mohon info pembayaran & pengiriman.`
+            `HALO SAYA INGIN MEMBELI "${p.name}" DENGAN HARGA "${rupiah(p.price)}" TERIMAKASIH`
         );
 
         const orderUrl = `https://wa.me/${WA_TARGET}?text=${waMsg}`;
